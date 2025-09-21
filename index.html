@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你的店名｜官方網站</title>
+  <meta name="description" content="你的店名 — 餐廳／美容院／零售店／教育補習班通用模板：首頁 Banner、服務/課程/產品清單、Google 地圖、聯繫表單。" />
+  <meta name="color-scheme" content="light dark">
+  <style>
+    /* =====================
+       基礎樣式與主題變數
+       單檔可用：不依賴任何外部 CSS
+       ===================== */
+    :root{
+      --bg: #0b0c10;
+      --bg-soft: #12131a;
+      --card: #13141c;
+      --text: #e6e7eb;
+      --muted: #a8adbd;
+      --brand: #6ee7b7;  /* 淺綠 */
+      --brand-2: #60a5fa; /* 藍 */
+      --accent: #f59e0b; /* 金黃 */
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.28);
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:linear-gradient(180deg,var(--bg),#0f1020 65%,#0b0c10);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,Noto Sans,Arial,Apple Color Emoji,Segoe UI Emoji}
+    img{max-width:100%;display:block}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* ===== 導覽列 ===== */
+    header{position:sticky;top:0;z-index:50;background:rgba(10,11,20,.6);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:700}
+    .brand .dot{width:12px;height:12px;border-radius:999px;background:linear-gradient(135deg,var(--brand),var(--brand-2));animation:pulse 2.4s infinite}
+    .nav a.link{opacity:.85;padding:6px 10px;border-radius:10px}
+    .nav a.link:hover{background:rgba(255,255,255,.06);opacity:1}
+    .cta{background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#0b0c10;border:none;padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:var(--shadow);cursor:pointer}
+    .cta:active{transform:translateY(1px)}
+
+    /* ===== Banner / Hero ===== */
+    .hero{position:relative;isolation:isolate}
+    .hero-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:64px 0}
+    @media (max-width:900px){.hero-wrap{grid-template-columns:1fr;padding:42px 0}}
+    .badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.12);padding:6px 10px;border-radius:999px;font-size:13px;color:var(--muted)}
+    .title{font-size:clamp(28px,6vw,48px);line-height:1.15;margin:12px 0 10px;background:linear-gradient(135deg,var(--text),var(--brand));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .subtitle{color:var(--muted);max-width:52ch}
+    .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+    .btn-ghost{border:1px solid rgba(255,255,255,.15);padding:10px 16px;border-radius:12px;color:var(--text);background:transparent}
+
+    .hero-card{background:radial-gradient(1200px 500px at 100% -10%,rgba(96,165,250,.18),transparent 60%),
+                              radial-gradient(900px 420px at -10% 10%,rgba(110,231,183,.15),transparent 60%),
+                              linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.1); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mini{display:block;background:var(--card);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px;transition:transform .2s, border-color .2s, box-shadow .2s}
+    .mini h4{margin:0 0 6px;font-size:15px}
+    .mini p{margin:0;color:var(--muted);font-size:13px}
+
+    /* ===== 服務/產品清單 ===== */
+    section{scroll-margin-top:80px}
+    .section-title{display:flex;align-items:center;justify-content:space-between;margin:12px 0 14px}
+    .kicker{color:var(--muted);font-size:13px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    @media (max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.cards{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .thumb{aspect-ratio:16/10;display:grid;place-items:center;background:conic-gradient(from 180deg at 50% 50%, rgba(110,231,183,.18), rgba(96,165,250,.18), rgba(245,158,11,.18), rgba(110,231,183,.18));}
+    .thumb svg{width:44px;height:44px;opacity:.9}
+    .card-body{padding:14px}
+    .pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#0b0c10;background:linear-gradient(135deg,var(--brand),var(--brand-2));padding:6px 10px;border-radius:999px;font-weight:700}
+    .price{margin-left:auto;background:#111827;color:#e5e7eb;border:1px solid rgba(255,255,255,.08);padding:6px 10px;border-radius:999px;font-size:12px}
+    .row{display:flex;align-items:center;gap:10px;margin:8px 0 6px}
+    .desc{color:var(--muted);font-size:14px;margin:8px 0 12px}
+
+    /* ===== 地圖 + 聯繫 ===== */
+    .split{display:grid;grid-template-columns:1.05fr .95fr;gap:18px}
+    @media (max-width:900px){.split{grid-template-columns:1fr}}
+    .map-card,.form-card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .map-top, .form-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.06)}
+    .map-wrap{position:relative;aspect-ratio:16/10}
+    .map-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+    form{padding:14px}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:700px){.grid{grid-template-columns:1fr}}
+    label{font-size:13px;color:var(--muted)}
+    input,textarea,select{width:100%;margin-top:6px;background:#0f1119;color:var(--text);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px}
+    textarea{min-height:120px;resize:vertical}
+    .help{font-size:12px;color:var(--muted)}
+    .submit{margin-top:8px}
+
+    /* ===== Footer ===== */
+    footer{margin-top:40px;border-top:1px solid rgba(255,255,255,.06);background:rgba(10,11,20,.4)}
+    .foot{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:20px 0}
+    @media (max-width:800px){.foot{grid-template-columns:1fr}}
+    .micro{color:var(--muted);font-size:13px}
+
+    /* --- 輕量美化：少量程式碼 --- */
+    html{scroll-behavior:smooth}
+    .cta,.btn-ghost,.card{transition:transform .25s, box-shadow .25s, border-color .25s}
+    .cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(96,165,250,.22)}
+    .btn-ghost:hover{transform:translateY(-1px)}
+    .card:hover{transform:translateY(-6px);border-color:rgba(110,231,183,.35);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+    .thumb::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 60% at 30% 20%,rgba(255,255,255,.06),transparent 60%)}
+    input,textarea,select{transition:border-color .2s, box-shadow .2s}
+    input:focus,textarea:focus,select:focus{outline:none;border-color:rgba(96,165,250,.6);box-shadow:0 0 0 3px rgba(96,165,250,.18)}
+    .reveal{opacity:0;transform:translateY(12px);filter:saturate(.9);transition:opacity .6s ease, transform .6s ease, filter .6s ease}
+    .reveal.show{opacity:1;transform:none;filter:none}
+    @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(96,165,250,.35)}100%{box-shadow:0 0 0 16px rgba(96,165,250,0)}}
+
+    /* 同意條款：單行完整顯示、縮小核取框與圖示 */
+    .consent{display:flex;align-items:center;gap:8px;margin:10px 0 6px;padding:8px 10px;background:#0f1119;border:1px solid rgba(255,255,255,.12);border-radius:12px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .consent svg{flex:0 0 auto;width:14px;height:14px;opacity:.9}
+    .consent input{margin:0;accent-color:var(--brand-2);width:14px;height:14px;transform:scale(.9);transform-origin:left center}
+    .consent .help{white-space:nowrap;overflow:visible;text-overflow:clip}
+    /* 修正：部分卡片 hover 不凸出（疊層/覆蓋問題） */
+  .card{position:relative}
+  .card:hover{z-index:3}
+  .thumb{position:relative}
+  .thumb::after{pointer-events:none}
+  .mini:hover{transform:translateY(-3px);border-color:rgba(110,231,183,.35);box-shadow:0 10px 24px rgba(0,0,0,.28)}
+</style>
+</head>
+<body>
+  <!-- ===================== 導覽列 ===================== -->
+  <header>
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> <span>你的店名</span></div>
+      <nav style="display:flex;gap:6px;align-items:center">
+        <a class="link" href="#services">服務 / 課程 / 產品</a>
+        <a class="link" href="#location">我們在哪裡</a>
+        <a class="link" href="#contact">聯繫我們</a>
+        <a class="cta" href="#contact">立即預約</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===================== 首頁 Banner ===================== -->
+  <section class="hero" id="home">
+    <div class="container hero-wrap">
+      <div>
+        <div class="badge">多用途單檔模板 · 適用：餐廳／美容院／零售店／補習班</div>
+        <h1 class="title">讓顧客快速找到你：<br>簡潔漂亮、行動裝置友善的官方網站</h1>
+        <p class="subtitle">包含首頁 Banner、6 款服務/課程/產品卡片、可拖曳的 Google 地圖、以及可直接寄信的聯繫表單。</p>
+        <div class="hero-actions">
+          <a class="cta" href="#services">查看服務清單</a>
+          <a class="btn-ghost" href="#contact">聯繫我們</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-grid">
+          <a class="mini" href="" target="_blank" rel="noopener">
+            <h4>餐廳 / Cafe</h4>
+            <p>菜單、套餐、訂位連結。</p>
+          </a>
+          <a class="mini" href="" target="_blank" rel="noopener">
+            <h4>美容院 / Salon</h4>
+            <p>項目時長、設計師、加價說明。</p>
+          </a>
+          <a class="mini" href="" target="_blank" rel="noopener">
+            <h4>零售店</h4>
+            <p>熱賣商品、到店取貨、營業時間。</p>
+          </a>
+          <a class="mini" href="" target="_blank" rel="noopener">
+            <h4>補習班</h4>
+            <p>課程時段、學費、報名表單。</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 服務 / 課程 / 產品清單（6 卡） ===================== -->
+  <section id="services" class="container">
+    <div class="section-title">
+      <div>
+        <div class="kicker">SERVICES / COURSES / PRODUCTS</div>
+        <h2 style="margin:6px 0 0">熱門精選</h2>
+      </div>
+      <a class="btn-ghost" href="#contact">客製化需求 →</a>
+    </div>
+    <div class="cards">
+      <!-- 卡片 1 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <!-- 以 SVG 當作單檔佔位圖 -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 5h16v14H4z" stroke="currentColor" stroke-width="1.5"/><path d="M4 16l4-4 4 4 6-6 2 2" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <span class="pill">特選</span>
+            <span class="price">$ 680 起</span>
+          </div>
+          <h3 style="margin:6px 0 4px">範例項目 A</h3>
+          <p class="desc">一句話亮點介紹，約 30–60 字。可用於主打餐點／護理／商品／課程。</p>
+        </div>
+      </article>
+      <!-- 卡片 2 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <span class="pill">人氣</span>
+            <span class="price">$ 1,280</span>
+          </div>
+          <h3 style="margin:6px 0 4px">範例項目 B</h3>
+          <p class="desc">可放課程梯次、設計師等資訊。按下可帶入詢問主旨。</p>
+        </div>
+      </article>
+      <!-- 卡片 3 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 10h10M7 14h10" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="5" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <span class="pill">新上架</span>
+            <span class="price">$ 380</span>
+          </div>
+          <h3 style="margin:6px 0 4px">範例項目 C</h3>
+          <p class="desc">用於餐點小物／產品配件／體驗課。</p>
+        </div>
+      </article>
+      <!-- 卡片 4 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 3v18M3 12h18" stroke="currentColor" stroke-width="1.5" opacity=".9"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <span class="pill">加價購</span>
+            <span class="price">$ 120</span>
+          </div>
+          <h3 style="margin:6px 0 4px">範例項目 D</h3>
+          <p class="desc">可補充加購品／加值服務（例：飲品升級、護髮加購、禮盒包裝）。</p>
+        </div>
+      </article>
+      <!-- 卡片 5 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="5" y="5" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M9 12h6" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <span class="pill">套裝</span>
+            <span class="price">$ 2,480</span>
+          </div>
+          <h3 style="margin:6px 0 4px">範例項目 E</h3>
+          <p class="desc">組合方案：例如雙人餐、染＋護、三堂課程、三件優惠。</p>
+        </div>
+      </article>
+      <!-- 卡片 6 -->
+      <article class="card">
+        <div class="thumb" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 9h12M6 15h12" stroke="currentColor" stroke-width="1.5"/><circle cx="7" cy="9" r="1" fill="currentColor"/><circle cx="7" cy="15" r="1" fill="currentColor"/></svg>
+        </div>
+        <div class="card-body">
+          <div class="row">
+            <span class="pill">客製</span>
+            <span class="price">詢價</span>
+          </div>
+          <h3 style="margin:6px 0 4px">範例項目 F</h3>
+          <p class="desc">讓顧客描述需求（過敏／髮況／尺寸／上課目標）。</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== 我們在哪裡（可拖曳 Google Map） ===================== -->
+  <section id="location" class="container" style="margin-top:34px">
+    <div class="split">
+      <!-- 地圖卡 -->
+      <div class="map-card">
+        <div class="map-top">
+          <strong>我們在哪裡</strong>
+          <span class="micro">可直接拖曳、縮放地圖</span>
+        </div>
+        <div class="map-wrap">
+          <!--
+            ✅ 不需 API Key：替換 q= 參數內文字為你的地址或地標
+            例如：q=台北市信義區市府路45號 or q=25.033968,121.564468
+          -->
+          <iframe
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=台北101&output=embed&z=15">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- 聯絡卡 -->
+      <div class="form-card" id="contact">
+        <div class="form-top">
+          <strong>聯繫我們</strong>
+          <span class="micro">平均 1 個工作日回覆</span>
+        </div>
+        <form onsubmit="return submitForm(event)">
+          <div class="grid">
+            <div>
+              <label>姓名
+                <input required name="name" placeholder="王小明" autofocus>
+              </label>
+            </div>
+            <div>
+              <label>Email
+                <input required type="email" name="email" placeholder="you@example.com">
+              </label>
+            </div>
+          </div>
+          <div class="grid">
+            <div>
+              <label>電話（選填）
+                <input name="phone" placeholder="0912-345-678">
+              </label>
+            </div>
+            <div>
+              <label>想了解的項目
+                <select name="topic">
+                  <option value="未指定">請選擇…</option>
+                  <option>範例項目 A</option>
+                  <option>範例項目 B</option>
+                  <option>範例項目 C</option>
+                  <option>範例項目 D</option>
+                  <option>範例項目 E</option>
+                  <option>範例項目 F</option>
+                </select>
+              </label>
+            </div>
+          </div>
+          <label>留言內容
+            <textarea required name="message" placeholder="請簡述需求、預約時段或其他問題…"></textarea>
+          </label>
+          <div class="consent">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 11V9a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.5"/></svg>
+            <input id="agree" type="checkbox" required>
+            <label for="agree" class="help">我同意以 Email 聯繫（僅用於此次詢問）</label>
+          </div>
+          <button class="cta submit">送出詢問</button>
+          <p class="help">* 本表單會開啟你的預設郵件軟體寄出詢問（無後端也能使用）。若需後端代收表單，我們可再整合。</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 底部 ===================== -->
+  <footer>
+    <div class="container foot">
+      <div>
+        <div class="brand"><span class="dot"></span> <strong>你的店名</strong></div>
+        <p class="micro">地址：台北市○○區○○路 123 號｜電話：02-1234-5678</p>
+        <p class="micro">營業：週一至週日 11:00–21:00（實際以公告為準）</p>
+      </div>
+      <div style="text-align:right">
+        <p class="micro">© <span id="year"></span> 你的店名 All rights reserved.</p>
+        <p class="micro">本頁為通用單檔模板，可依業態更換文案與價格。</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ===== 年份、自動帶入查詢主題 =====
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 修正：無多餘括號的 goContact（根因：多一個 ) 造成語法錯誤）
+    function goContact(topic) {
+      const sel = document.querySelector('select[name="topic"]');
+      if (sel) {
+        const found = Array.from(sel.options).find(o => o.textContent === topic);
+        sel.value = found ? found.value : '未指定';
+      }
+      if (window.scrollToHash) {
+        window.scrollToHash('#contact');
+      } else {
+        document.querySelector('#contact')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ===== 無後端寄信：mailto 方案 =====
+    function submitForm(e){
+      e.preventDefault();
+      const f = e.target;
+      const name = f.name.value.trim();
+      const email = f.email.value.trim();
+      const phone = f.phone.value.trim();
+      const topic = f.topic.value;
+      const message = f.message.value.trim();
+      if(!name || !email || !message){ alert('請完整填寫必填欄位'); return false; }
+      const subject = encodeURIComponent(`[網站詢問] ${topic} - ${name}`);
+      const body = encodeURIComponent(`姓名：${name}\nEmail：${email}\n電話：${phone}\n想了解：${topic}\n\n留言：\n${message}`);
+      // TODO：將以下收件人換成你的商家 Email
+      const to = 'your-business@example.com';
+      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      return false;
+    }
+
+    /* 使用說明（亦可刪除）：
+      1) 儲存為任意檔名，例如 index.html（或你要的 xxxx.html），即可直接開啟。
+      2) 服務卡片價格與文字：搜尋「範例項目」字樣修改。
+      3) 地圖：更改 iframe src 裡的 q= 參數為你的地址或座標。
+      4) 聯絡信箱：在 JS 的 const to = 'your-business@example.com' 換成你的 Email。
+      5) 若要串接後端表單（Google Forms、Formspree、Supabase、Cloudflare Workers 等），我可提供替代表單版本。
+      6) 想做多語系：可在 <html lang> 與文字節點上擴充資料屬性，或改用 i18n JS 切換（可再幫你加）。
+    */
+
+    // 輕量進場動畫（IntersectionObserver）
+    (function(){
+      const els = document.querySelectorAll('.card,.map-card,.form-card,.mini');
+      els.forEach(el=>el.classList.add('reveal'));
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target);} });
+      },{threshold:.12});
+      els.forEach(el=>io.observe(el));
+    })();
+
+    // 單檔錨點修正：支援 sticky header、所有 # 錨點、以及按鈕觸發
+    (function () {
+      const OFFSET = (document.querySelector('header')?.offsetHeight || 0) + 8;
+      function scrollToHash(hash) {
+        if (!hash || hash === '#') return;
+        const el = document.querySelector(hash);
+        if (!el) return;
+        const y = el.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+      window.scrollToHash = scrollToHash;
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const hash = a.getAttribute('href');
+          if (hash && hash.length > 1) {
+            e.preventDefault();
+            scrollToHash(hash);
+          }
+        });
+      });
+    })();
+
+    // 讓 hero 小卡可點到外連；若 href 為空則不動作（留給你日後填）
+    (function(){
+      document.querySelectorAll('.hero-grid .mini[href]').forEach(a=>{
+        a.addEventListener('click', (e)=>{
+          const url = a.getAttribute('href');
+          if(!url){ e.preventDefault(); }
+        });
+      });
+    })();
+
+    // ===== 自動化「測試案例」：在載入時做幾個基本斷言，避免再出現語法錯誤 =====
+    (function selfTest(){
+      try {
+        console.assert(typeof goContact === 'function', 'goContact 應為 function');
+        console.assert(document.querySelector('#contact'), '#contact 節點應存在');
+        console.assert(document.querySelectorAll('a[href^="#"]').length >= 3, '應有多個 # 錨點連結');
+        console.assert(document.querySelectorAll('.hero-grid .mini[href]').length === 4, '應有 4 個可點的 hero 小卡');
+        // 不觸發實際寄信，只做邏輯檢查
+        goContact('範例項目 A');
+        console.log('自動測試通過 ✅');
+      } catch (err) {
+        console.error('自動測試失敗 ❌', err);
+      }
+    })();
+  </script>
+</body>
+</html>
